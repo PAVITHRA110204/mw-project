@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #efeae1;
+  --ink: #1b1915;
+  --muted: #5c564c;
+  --line: #d9d1c3;
+  --panel: #f7f4ee;
+  --teal: #1f564f;
+  --teal-deep: #143935;
+  --signal: #c73824;
+  --brass: #8d7040;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-signal: var(--signal);
+  --color-brass: var(--brass);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: #1f564f;
+  color: #f7f4ee;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.swatch-wall {
+  background-color: #e4d3bd;
+  background-image:
+    linear-gradient(115deg, rgba(31, 86, 79, 0.16) 0 12%, transparent 12.4% 50%, rgba(31, 86, 79, 0.16) 50% 62%, transparent 62.4%),
+    linear-gradient(115deg, transparent 0 28%, rgba(141, 112, 64, 0.35) 28% 34%, transparent 34%);
+  background-size: 42px 42px, 42px 42px;
+}
+
+.swatch-glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(210, 226, 223, 0.5)),
+    linear-gradient(145deg, #b7d5d0 0%, #f6f3ec 42%, #d5e6e3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
