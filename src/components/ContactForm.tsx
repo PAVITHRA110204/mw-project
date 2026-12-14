@@ -1,14 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { services } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const services = [
-  "Glass stickering",
-  "Signage",
-  "Wallpaper",
-  "A full floor",
-] as const;
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -28,12 +22,12 @@ export function ContactForm() {
       `Company: ${company}`,
       `Email: ${email}`,
       `Phone: ${phone || "—"}`,
-      `Needed: ${service}`,
+      `Service: ${service}`,
       "",
       message,
     ].join("\n");
 
-    const subject = `Project enquiry — ${company || name}`;
+    const subject = `Quote request — ${company || name}`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -41,24 +35,29 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="border border-line bg-panel p-6 sm:p-8">
-        <p className="font-display text-3xl tracking-tight">Enquiry ready.</p>
+        <p className="font-display text-[1.5rem] leading-[1.2] font-normal tracking-[-0.025em]">
+          Quote request ready.
+        </p>
         <p className="mt-3 text-sm leading-6 text-muted">
-          Your mail app should open with the details filled in, addressed to {site.email}.
-          If it does not, send the same note there directly.
+          Your mail app should open with this enquiry, addressed to {site.email}. If it does not,
+          send the same note there or message us on WhatsApp.
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
           className="mt-6 text-sm underline underline-offset-4"
         >
-          Write another enquiry
+          Write another request
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="border border-line bg-panel p-6 sm:p-8">
+    <form
+      onSubmit={onSubmit}
+      className="border border-line bg-panel p-6 shadow-[0_16px_40px_rgba(23,23,22,0.06)] sm:p-8"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="name" autoComplete="name" />
         <Field label="Company" name="company" autoComplete="organization" />
@@ -66,41 +65,41 @@ export function ContactForm() {
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" required={false} />
       </div>
 
-      <label className="mt-5 block text-xs uppercase tracking-[0.16em] text-muted">
-        What you need
+      <label className="mt-5 block text-xs font-medium tracking-wide text-muted">
+        Service
         <select
           name="service"
           required
           defaultValue=""
-          className="mt-2 w-full border-b border-ink/20 bg-transparent py-3 text-base tracking-normal text-ink outline-none focus:border-teal"
+          className="mt-2 w-full border border-line bg-paper px-3 py-3 text-sm text-ink outline-none focus:border-ink"
         >
           <option value="" disabled>
             Select a service
           </option>
           {services.map((service) => (
-            <option key={service} value={service}>
-              {service}
+            <option key={service.title} value={service.title}>
+              {service.title}
             </option>
           ))}
         </select>
       </label>
 
-      <label className="mt-5 block text-xs uppercase tracking-[0.16em] text-muted">
-        The space
+      <label className="mt-5 block text-xs font-medium tracking-wide text-muted">
+        Project details
         <textarea
           name="message"
           required
           rows={5}
-          placeholder="Address, floor, and what should change — glass, signs, walls, or all of it."
-          className="mt-2 w-full resize-y border-b border-ink/20 bg-transparent py-3 text-base tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-teal"
+          placeholder="Site address, approximate area, and what you need done."
+          className="mt-2 w-full resize-y border border-line bg-paper px-3 py-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-ink"
         />
       </label>
 
       <button
         type="submit"
-        className="mt-8 bg-ink px-5 py-3 text-sm text-paper hover:bg-teal-deep"
+        className="mt-6 bg-ink px-6 py-3.5 text-[12px] font-semibold tracking-[0.12em] text-panel uppercase transition-colors hover:bg-ink-soft"
       >
-        Send enquiry
+        Get a Quote
       </button>
     </form>
   );
@@ -120,15 +119,14 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <label className="block text-xs uppercase tracking-[0.16em] text-muted">
+    <label className="block text-xs font-medium tracking-wide text-muted">
       {label}
-      {!required ? <span className="tracking-normal text-ink/40"> · optional</span> : null}
       <input
         name={name}
         type={type}
         required={required}
         autoComplete={autoComplete}
-        className="mt-2 w-full border-b border-ink/20 bg-transparent py-3 text-base tracking-normal text-ink outline-none focus:border-teal"
+        className="mt-2 w-full border border-line bg-paper px-3 py-3 text-sm text-ink outline-none focus:border-ink"
       />
     </label>
   );

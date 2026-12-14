@@ -1,275 +1,262 @@
+import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { Header } from "@/components/Header";
+import { IntroOverlay } from "@/components/IntroOverlay";
+import { Projects } from "@/components/Projects";
+import { ServicesShowcase } from "@/components/ServicesShowcase";
+import { industries, partnerSlots, reasons, steps, testimonials } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const services = [
-  {
-    index: "01",
-    title: "Glass stickering",
-    summary:
-      "Films cut to the glass you already have: privacy for rooms, a mark for the brand, and a clear edge so people see the pane before they walk into it.",
-    points: [
-      "Frosted, gradient, and tinted privacy films for cabins and meeting rooms",
-      "Logos and patterns on partitions, shopfronts, and reception glass",
-      "Safety manifestation dots and bands on clear glass",
-      "Solar and UV films where glare or fading is the brief",
-    ],
-  },
-  {
-    index: "02",
-    title: "Signage",
-    summary:
-      "Signs that name the building, direct the floor, and sit cleanly on doors, desks, and the street front. Indoor and outdoor, matched to the same artwork.",
-    points: [
-      "Reception logos, building identity, and directories",
-      "Wayfinding for floors, rooms, lifts, and exits",
-      "Door, desk, and room signs",
-      "Vinyl lettering, acrylic, and panel signs",
-      "External boards for the premises",
-    ],
-  },
-  {
-    index: "03",
-    title: "Wallpaper",
-    summary:
-      "Walls finished as part of the same job: quiet textures in work rooms, and one stronger wall where the company should be seen.",
-    points: [
-      "Commercial wallcoverings for lobbies, rooms, and corridors",
-      "Feature walls behind reception",
-      "Printed murals sized to the actual wall",
-      "Durable surfaces for busy circulation areas",
-    ],
-  },
-] as const;
-
-const spaces = [
-  { name: "Offices", detail: "Cabins, meeting rooms, reception, and open floors." },
-  { name: "Retail", detail: "Shopfront glass, window graphics, and interior walls." },
-  { name: "Clinics", detail: "Privacy film, room signs, and calm wall finishes." },
-  { name: "Hospitality", detail: "Guest corridors, restaurants, and branded feature walls." },
-  { name: "Education", detail: "Wayfinding, glass safety film, and notice walls." },
-  { name: "Fit-outs", detail: "Installed with the interior team, before handover." },
-];
-
-const steps = [
-  {
-    title: "Survey",
-    text: "We measure glass, walls, and sign positions on site, including obstacles, light, and how people move.",
-  },
-  {
-    title: "Samples",
-    text: "Film, panel, and wallcovering samples are checked against the real light before anything is produced.",
-  },
-  {
-    title: "Artwork",
-    text: "Logos, wayfinding, and wall art are prepared to the measured sizes, with a proof before print.",
-  },
-  {
-    title: "Install",
-    text: "Films, signs, and wallpaper go in together. On a live floor, work can be scheduled after hours.",
-  },
-];
-
-const also = [
-  "Vinyl graphics",
-  "Reception branding",
-  "Safety marking",
-  "Hoardings and site boards",
-  "Meeting-room murals",
-  "Directory updates",
-];
 
 export default function Home() {
   return (
     <div id="top">
+      <IntroOverlay />
       <Header />
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-brass">
-              Glass · Signage · Wallpaper
-            </p>
-            <h1 className="mt-4 max-w-xl font-display text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl">
-              The visual finish for corporate space.
+        <section className="relative min-h-screen overflow-hidden border-b border-line bg-[#f3ecde] text-ink">
+          <Image
+            src="/hero-bg.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#f6f0e4]/85 via-[#f6f0e4]/35 to-transparent"
+          />
+          <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-end px-6 pt-32 pb-16 sm:px-10 sm:pb-24">
+            <p className="text-[12px] font-medium tracking-[0.18em] text-ink/70 uppercase">MW Wraps</p>
+            <h1 className="mt-4 max-w-4xl font-display text-[2.5rem] leading-[1.04] font-light tracking-[-0.04em] text-ink sm:text-[3.5rem] lg:text-[4rem]">
+              Transforming Workspaces.
+              <span className="mt-1 block">Elevating Businesses.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
-              MW Wraps surveys, produces, and installs glass stickering, signage,
-              and wallpaper as one job — for offices and other commercial floors
-              that need to look finished, not pieced together.
+            <p className="mt-6 max-w-xl text-[1.0625rem] leading-[1.48] font-normal tracking-[-0.01em] text-ink/80 sm:text-[1.1875rem]">
+              Complete corporate interior, branding and workspace solutions under one roof.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className="bg-ink px-5 py-3 text-sm text-paper hover:bg-teal-deep">
-                Plan a site visit
+              <a
+                href="#projects"
+                className="bg-ink px-6 py-3.5 text-[12px] font-semibold tracking-[0.12em] text-panel uppercase transition-colors hover:bg-ink-soft"
+              >
+                Explore Our Work
               </a>
               <a
-                href="#services"
-                className="border border-ink/20 px-5 py-3 text-sm hover:border-ink"
+                href="#contact"
+                className="border border-ink/30 px-6 py-3.5 text-[12px] font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:bg-ink/5"
               >
-                See the work
+                Get a Quote
               </a>
             </div>
           </div>
-          <MaterialBoard />
         </section>
 
-        <section className="border-y border-line">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl font-display text-2xl leading-snug tracking-tight">
-              One contractor for the glass, the signs, and the walls.
-            </p>
-            <p className="max-w-sm text-sm leading-6 text-muted">
-              Corporate clients use us when the fit-out needs privacy film, wayfinding,
-              and a reception wall specified together, then installed in sequence.
-            </p>
-          </div>
-        </section>
+        <ServicesShowcase />
 
-        <section id="services" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.22em] text-brass">Services</p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-              What we put on the building.
-            </h2>
-          </div>
-
-          <div className="mt-12 divide-y divide-line border-y border-line">
-            {services.map((service) => (
-              <article
-                key={service.title}
-                className="grid gap-6 py-10 md:grid-cols-[7rem_1fr_1fr] md:gap-10"
-              >
-                <p className="font-display text-3xl text-teal">{service.index}</p>
-                <div>
-                  <h3 className="font-display text-3xl tracking-tight">{service.title}</h3>
-                  <p className="mt-4 text-sm leading-7 text-muted">{service.summary}</p>
-                </div>
-                <ul className="space-y-3 text-sm leading-6">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-10">
-            <p className="text-xs uppercase tracking-[0.18em] text-muted">Also in the same scope</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {also.map((item) => (
-                <li key={item} className="border border-line bg-panel px-3 py-2 text-sm">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="spaces" className="bg-ink text-paper">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-paper/50">Spaces</p>
-                <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-                  Floors that have to read clearly.
-                </h2>
+        <section id="about" className="border-y border-line bg-paper">
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:py-28">
+            <div>
+              <span className="mb-4 block h-0.5 w-10 bg-ink" />
+              <p className="text-[12px] font-medium tracking-[0.16em] text-muted uppercase">About MW</p>
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.5rem]">
+                One team for the full workplace finish.
+              </h2>
+            </div>
+            <div className="max-w-xl space-y-8 text-[15px] leading-[1.55] text-muted">
+              <p>
+                MW Wraps is a corporate workspace studio. We take on the visual and interior layer of a
+                fit-out: glass frosting and branding, signage, wall graphics, partitions, fabrication, and
+                the identity that ties them together.
+              </p>
+              <div className="border-l-2 border-ink/25 pl-5">
+                <h3 className="font-display text-[1.3rem] leading-[1.25] font-normal tracking-[-0.02em] text-ink">
+                  Our approach
+                </h3>
+                <p className="mt-2">
+                  Every job starts on site. We measure the glass, walls, and sign positions, then design
+                  the finish around how people actually use the floor. Samples and artwork are approved
+                  before production, so the installed result matches the quote.
+                </p>
               </div>
-              <p className="max-w-md text-sm leading-7 text-paper/70">
-                The same three finishes change with the building. A clinic needs privacy
-                and room numbers. A shop needs the glass to sell. An office needs both,
-                plus a wall that holds the name.
-              </p>
+              <div className="border-l-2 border-ink/25 pl-5">
+                <h3 className="font-display text-[1.3rem] leading-[1.25] font-normal tracking-[-0.02em] text-ink">
+                  Specialist vendors, one coordinator
+                </h3>
+                <p className="mt-2">
+                  Film, acrylic, lighting, wallcovering, and fabrication each need a specialist. MW
+                  coordinates those vendors under one schedule and one point of contact, so the client is
+                  not managing five separate contractors for a single workspace.
+                </p>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <ul className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-              {spaces.map((space) => (
-                <li key={space.name} className="bg-ink p-6">
-                  <h3 className="font-display text-2xl">{space.name}</h3>
-                  <p className="mt-3 text-sm leading-6 text-paper/65">{space.detail}</p>
+        <section id="projects" className="bg-paper-alt px-6 py-20 sm:px-10 lg:py-28">
+          <div className="mx-auto max-w-7xl">
+            <SectionIntro
+              eyebrow="Featured projects"
+              title="Installed work, ready for your photographs."
+              text="These cards are placeholders. Replace them with completed installations, before-and-after photos, and the categories you want clients to browse."
+            />
+            <div className="mt-10">
+              <Projects />
+            </div>
+          </div>
+        </section>
+
+        <section id="industries" className="bg-ink text-panel">
+          <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
+            <SectionIntro
+              eyebrow="Industries we serve"
+              title="Spaces that have to work on day one."
+              light
+            />
+            <ul className="mt-12 grid gap-px bg-panel/12 sm:grid-cols-2 lg:grid-cols-5">
+              {industries.map((industry) => (
+                <li key={industry.title} className="bg-ink-soft p-6 transition-colors hover:bg-[#2c2b28]">
+                  <h3 className="font-display text-[1.25rem] leading-[1.22] font-normal tracking-[-0.02em]">
+                    {industry.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[1.5] text-panel/70">{industry.text}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-          <div className="grid gap-10 border border-line bg-panel p-6 sm:p-10 lg:grid-cols-2">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-brass">A typical floor</p>
-              <h2 className="mt-3 font-display text-4xl tracking-tight">
-                Specified as one package.
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-muted">
-                Most office enquiries are not a single decal. They are the visual layer
-                of a fit-out: glass that needs privacy, a route through the floor, and
-                one wall that carries the company.
-              </p>
-            </div>
-            <ol className="space-y-4 text-sm leading-6">
-              <li className="border-b border-line pb-4">Cabin and meeting-room privacy film</li>
-              <li className="border-b border-line pb-4">Reception logo, directory, and feature wall</li>
-              <li className="border-b border-line pb-4">Room, floor, and exit wayfinding</li>
-              <li>Wallpaper or a mural where the lobby needs weight</li>
-            </ol>
-          </div>
-        </section>
-
-        <section id="process" className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-            <p className="text-xs uppercase tracking-[0.22em] text-brass">Process</p>
-            <h2 className="mt-3 max-w-xl font-display text-4xl tracking-tight sm:text-5xl">
-              Measured first. Installed once.
-            </h2>
-            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="process" className="bg-paper px-6 py-20 sm:px-10 lg:py-28">
+          <div className="mx-auto max-w-7xl">
+            <SectionIntro eyebrow="How we work" title="From the first visit to handover." />
+            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
               {steps.map((step, index) => (
-                <li key={step.title}>
-                  <p className="font-display text-4xl text-teal">0{index + 1}</p>
-                  <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
+                <li key={step.title} className="border-t-2 border-ink/80 pt-5">
+                  <p className="font-display text-[2rem] leading-none font-light tracking-[-0.03em] text-ink">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-4 font-display text-[1.2rem] leading-[1.25] font-normal tracking-[-0.02em]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[1.5] text-muted">{step.text}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="contact" className="border-t border-line bg-paper">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:py-28">
+        <section id="why" className="border-y border-line bg-paper-alt">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:py-28">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-brass">Contact</p>
-              <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-                Tell us the space.
+              <p className="text-[12px] font-medium tracking-[0.16em] text-muted uppercase">Why choose us</p>
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.25rem]">
+                A single brief. A finished floor.
               </h2>
-              <p className="mt-4 text-sm leading-7 text-muted">
-                Share the address, what has to change, and whether you need glass,
-                signs, wallpaper, or the full floor. We reply with what a site visit
-                should cover.
+            </div>
+            <ul className="divide-y divide-ink/15 border-y border-ink/15">
+              {reasons.map((reason) => (
+                <li key={reason} className="flex items-center gap-4 py-4">
+                  <span className="h-2 w-2 shrink-0 bg-ink" />
+                  <span className="font-display text-[1.15rem] leading-[1.35] font-normal tracking-[-0.02em] text-ink">
+                    {reason}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="clients" className="bg-paper px-6 py-20 sm:px-10 lg:py-28">
+          <div className="mx-auto max-w-7xl">
+            <SectionIntro
+              eyebrow="Clients and partners"
+              title="Room for real feedback and real logos."
+              text="Add only genuine testimonials and partner logos, and only with permission. The cards below are empty samples."
+            />
+            <ul className="mt-10 grid gap-3 sm:grid-cols-5">
+              {partnerSlots.map((slot, index) => (
+                <li
+                  key={`${slot}-${index}`}
+                  className="grid h-20 place-items-center border border-dashed border-ink/20 bg-panel text-[11px] font-medium tracking-[0.16em] text-muted uppercase"
+                >
+                  {slot}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {testimonials.map((item, index) => {
+                const darkCard = index === 1;
+                return (
+                  <figure
+                    key={index}
+                    className={`p-6 ${darkCard
+                      ? "bg-ink-soft text-panel"
+                      : "border border-line bg-panel text-ink"
+                      }`}
+                  >
+                    <blockquote className="text-[15px] leading-[1.55]">{item.quote}</blockquote>
+                    <figcaption
+                      className={`mt-5 text-sm leading-relaxed ${darkCard ? "text-panel/65" : "text-muted"
+                        }`}
+                    >
+                      <span className={`font-medium ${darkCard ? "text-panel" : "text-ink"}`}>
+                        {item.name}
+                      </span>
+                      <span> · {item.role}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="border-t border-line bg-paper-alt">
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:py-28">
+            <div>
+              <p className="text-[12px] font-medium tracking-[0.16em] text-muted uppercase">Contact</p>
+              <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.5rem]">
+                Get a quote.
+              </h2>
+              <p className="mt-4 max-w-sm text-[15px] leading-[1.55] text-muted">
+                Tell us the service and the site. These contact details are placeholders — update them
+                in the site file when you are ready.
               </p>
-              <dl className="mt-8 space-y-4 text-sm">
+              <dl className="mt-8 space-y-5 text-[15px]">
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.16em] text-muted">Email</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">WhatsApp</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={site.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      Message on WhatsApp
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Phone</dt>
+                  <dd className="mt-1">
+                    <a href={`tel:${site.phoneHref}`} className="underline underline-offset-4">
+                      {site.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Email</dt>
                   <dd className="mt-1">
                     <a href={`mailto:${site.email}`} className="underline underline-offset-4">
                       {site.email}
                     </a>
                   </dd>
                 </div>
-                {site.phone ? (
-                  <div>
-                    <dt className="text-xs uppercase tracking-[0.16em] text-muted">Phone</dt>
-                    <dd className="mt-1">
-                      <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-                    </dd>
-                  </div>
-                ) : null}
-                {site.location ? (
-                  <div>
-                    <dt className="text-xs uppercase tracking-[0.16em] text-muted">Location</dt>
-                    <dd className="mt-1">{site.location}</dd>
-                  </div>
-                ) : null}
+                <div>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Location</dt>
+                  <dd className="mt-1">{site.location}</dd>
+                </div>
               </dl>
             </div>
             <ContactForm />
@@ -277,14 +264,15 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
+      <footer className="bg-ink text-panel/70">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <p className="font-display text-[13px] font-semibold tracking-[0.16em] text-panel uppercase">
             {site.name}
-            <span className="text-ink/30"> · </span>
-            Glass stickering, signage, and wallpaper
           </p>
-          <a href="#top" className="hover:text-ink">
+          <a
+            href="#top"
+            className="text-[12px] font-medium tracking-[0.12em] uppercase transition-colors hover:text-panel"
+          >
             Back to top
           </a>
         </div>
@@ -293,33 +281,30 @@ export default function Home() {
   );
 }
 
-function MaterialBoard() {
+function SectionIntro({
+  eyebrow,
+  title,
+  text,
+  light = false,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+  light?: boolean;
+}) {
   return (
-    <div className="relative mx-auto h-[440px] w-full max-w-md" aria-hidden="true">
-      <div className="swatch-wall absolute top-0 right-2 h-52 w-[82%] shadow-[0_18px_40px_rgba(28,26,22,0.12)]">
-        <p className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.2em] text-ink/70">
-          Wallpaper
+    <div className="max-w-3xl">
+      <p className={`text-[12px] font-medium tracking-[0.16em] uppercase ${light ? "text-panel/60" : "text-muted"}`}>
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.5rem]">
+        {title}
+      </h2>
+      {text ? (
+        <p className={`mt-5 max-w-xl text-[15px] leading-[1.5] ${light ? "text-panel/75" : "text-muted"}`}>
+          {text}
         </p>
-      </div>
-      <div className="swatch-glass absolute top-28 left-0 h-52 w-[78%] shadow-[0_18px_40px_rgba(28,26,22,0.14)]">
-        <div className="absolute inset-x-6 top-1/2 h-12 -translate-y-1/2 bg-white/40" />
-        <p className="absolute bottom-4 left-5 font-display text-4xl text-teal-deep">MW</p>
-        <p className="absolute right-4 bottom-5 text-[10px] uppercase tracking-[0.2em] text-teal-deep/80">
-          Frosted film
-        </p>
-      </div>
-      <div className="absolute right-0 bottom-0 w-[72%] bg-ink px-5 py-6 text-paper shadow-[0_18px_40px_rgba(28,26,22,0.22)]">
-        <p className="text-[10px] uppercase tracking-[0.24em] text-paper/55">Signage</p>
-        <div className="mt-3 flex items-end justify-between gap-4">
-          <p className="font-display text-5xl leading-none">L2</p>
-          <p className="text-right text-sm leading-tight">
-            Meeting
-            <br />
-            rooms →
-          </p>
-        </div>
-        <div className="mt-4 h-0.5 w-10 bg-signal" />
-      </div>
+      ) : null}
     </div>
   );
 }

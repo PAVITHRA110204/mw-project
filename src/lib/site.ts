@@ -1,17 +1,19 @@
+/** Replace these dummy contact details with the real business information. */
 export const site = {
   name: "MW Wraps",
-  tagline: "Corporate visual solutions",
-  /** Replace with the address that should receive enquiries. */
   email: "hello@mwwraps.com",
-  /** Optional. Leave blank until you have a public number. */
-  phone: "",
-  /** Optional. Shown in the footer when set. */
-  location: "",
+  phone: "+91 90000 00000",
+  phoneHref: "+919000000000",
+  whatsapp: "https://wa.me/919000000000",
+  location: "Your business location",
+  introQuote: "Design the space. Define the brand.",
 };
 
 export const nav = [
   { href: "#services", label: "Services" },
-  { href: "#spaces", label: "Spaces" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#industries", label: "Industries" },
   { href: "#process", label: "Process" },
   { href: "#contact", label: "Contact" },
 ] as const;

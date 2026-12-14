@@ -1,6 +1,6 @@
 # MW Wraps
 
-Single-page site for MW Wraps: glass stickering, signage, and wallpaper for corporate and commercial spaces.
+Single-page site for MW Wraps: corporate interiors, branding, and workspace solutions.
 
 ```bash
 npm run dev

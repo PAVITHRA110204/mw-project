@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Figtree, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const body = Inter({
   subsets: ["latin"],
+  variable: "--font-body",
 });
 
-const display = Fraunces({
-  variable: "--font-display",
+const heading = Figtree({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-heading",
 });
 
 export const metadata: Metadata = {
-  title: "MW Wraps — Glass, signage, and wallpaper",
+  title: "MW Wraps — Transforming Workspaces",
   description:
-    "Corporate visual solutions: glass stickering, signage, and wallpaper for offices, retail, and commercial fit-outs. Survey, artwork, and installation in one scope.",
+    "Complete corporate interior, branding and workspace solutions under one roof. Glass, signage, wallpapers, partitions, fabrication, and branding.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${display.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${body.variable} ${heading.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );
