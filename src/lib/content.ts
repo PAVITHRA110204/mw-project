@@ -56,24 +56,20 @@ export const industries = [
 
 export const steps = [
   {
-    title: "Understand requirements",
-    text: "We visit the site, note how the space is used, and confirm what has to change.",
+    title: "Initial Consultation",
+    text: "Understanding the client's requirements, space, preferences and project expectations.",
   },
   {
-    title: "Design and quotation",
-    text: "Artwork, materials, and a clear quote are prepared from the measured sizes.",
+    title: "Design & Planning",
+    text: "Developing suitable concepts, selecting materials, finalizing measurements and planning execution.",
   },
   {
-    title: "Material and vendor coordination",
-    text: "Specialist vendors are lined up under one schedule, so glass, signs, and walls arrive together.",
+    title: "Material & Execution",
+    text: "Coordinating materials, printing, fabrication and professional installation.",
   },
   {
-    title: "Execution and installation",
-    text: "The approved work is installed in sequence, including after hours on a live floor.",
-  },
-  {
-    title: "Final handover",
-    text: "We walk the finished spaces with you and close any items before the floor is in use.",
+    title: "Final Handover",
+    text: "Completing quality checks, reviewing the finished work and handing over the project.",
   },
 ] as const;
 

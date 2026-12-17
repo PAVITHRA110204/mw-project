@@ -7,6 +7,7 @@ export const site = {
   whatsapp: "https://wa.me/919000000000",
   location: "Your business location",
   introQuote: "Design the space. Define the brand.",
+  heroVideo: "",
 };
 
 export const nav = [

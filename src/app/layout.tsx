@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree, Inter } from "next/font/google";
+import { Figtree, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const body = Inter({
@@ -13,6 +13,12 @@ const heading = Figtree({
   variable: "--font-heading",
 });
 
+const editorialSerif = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-editorial-serif",
+});
+
 export const metadata: Metadata = {
   title: "MW Wraps — Transforming Workspaces",
   description:
@@ -21,7 +27,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${body.variable} ${heading.variable} ${editorialSerif.variable} h-full antialiased`}
+    >
       <body className="min-h-full">{children}</body>
     </html>
   );
