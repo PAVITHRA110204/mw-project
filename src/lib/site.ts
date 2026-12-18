@@ -1,11 +1,11 @@
-/** Replace these dummy contact details with the real business information. */
 export const site = {
   name: "MW Wraps",
-  email: "hello@mwwraps.com",
-  phone: "+91 90000 00000",
-  phoneHref: "+919000000000",
-  whatsapp: "https://wa.me/919000000000",
-  location: "Your business location",
+  email: "mwcorporate99@gmail.com",
+  phone: "+91 9025107842",
+  phoneHref: "+919025107842",
+  whatsapp: "https://wa.me/919025107842",
+  location: "Aysha Manjil, 61, Mosque Colony 5th St, Mosque Colony, Maduvinkarai, Guindy, Chennai, Tamil Nadu 600032",
+  hours: "9 AM to 12 AM",
   introQuote: "Design the space. Define the brand.",
   heroVideo: "",
 };

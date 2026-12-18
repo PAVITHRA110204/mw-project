@@ -303,17 +303,17 @@ export default function Home() {
         <section id="contact" className="border-t border-panel/15 bg-ink text-panel">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:py-28">
             <div>
-              <p className="text-[12px] font-medium tracking-[0.16em] text-muted uppercase">Contact</p>
+              <p className="text-[12px] font-medium tracking-[0.16em] text-panel/80 uppercase">Contact</p>
               <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.5rem]">
                 Get a quote.
               </h2>
-              <p className="mt-4 max-w-sm text-[15px] leading-[1.55] text-muted">
+              <p className="mt-4 max-w-sm text-[15px] leading-[1.55] text-panel/85">
                 Tell us the service and the site. These contact details are placeholders — update them
                 in the site file when you are ready.
               </p>
               <dl className="mt-8 space-y-5 text-[15px]">
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">WhatsApp</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-panel/80 uppercase">WhatsApp</dt>
                   <dd className="mt-1">
                     <a
                       href={site.whatsapp}
@@ -326,7 +326,7 @@ export default function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Phone</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-panel/80 uppercase">Phone</dt>
                   <dd className="mt-1">
                     <a href={`tel:${site.phoneHref}`} className="underline underline-offset-4">
                       {site.phone}
@@ -334,7 +334,7 @@ export default function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Email</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-panel/80 uppercase">Email</dt>
                   <dd className="mt-1">
                     <a href={`mailto:${site.email}`} className="underline underline-offset-4">
                       {site.email}
@@ -342,8 +342,12 @@ export default function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">Location</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-panel/80 uppercase">Location</dt>
                   <dd className="mt-1">{site.location}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium tracking-[0.14em] text-panel/80 uppercase">Working hours</dt>
+                  <dd className="mt-1">{site.hours}</dd>
                 </div>
               </dl>
             </div>
@@ -369,30 +373,3 @@ export default function Home() {
   );
 }
 
-function SectionIntro({
-  eyebrow,
-  title,
-  text,
-  light = false,
-}: {
-  eyebrow: string;
-  title: string;
-  text?: string;
-  light?: boolean;
-}) {
-  return (
-    <div className="max-w-3xl">
-      <p className={`text-[12px] font-medium tracking-[0.16em] uppercase ${light ? "text-panel/60" : "text-muted"}`}>
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 font-display text-[2rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.5rem]">
-        {title}
-      </h2>
-      {text ? (
-        <p className={`mt-5 max-w-xl text-[15px] leading-[1.5] ${light ? "text-panel/75" : "text-muted"}`}>
-          {text}
-        </p>
-      ) : null}
-    </div>
-  );
-}

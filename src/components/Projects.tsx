@@ -47,12 +47,6 @@ export function Projects() {
     return () => window.cancelAnimationFrame(rafId);
   }, [isPaused]);
 
-  const updateFocusSide = (index: number, clientX: number, target: HTMLElement) => {
-    const rect = target.getBoundingClientRect();
-    const side = clientX - rect.left < rect.width / 2 ? "left" : "right";
-    setFocusedCard((prev) => (prev?.index === index && prev.side === side ? prev : { index, side }));
-  };
-
   return (
     <div className="relative overflow-hidden py-2">
       <div ref={trackRef} className="flex w-max gap-6 will-change-transform">
